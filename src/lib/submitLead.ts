@@ -16,6 +16,11 @@ export type LeadInput = {
   photos?: File[];
 };
 
+export type LeadResult = { ok: boolean; photosMissing: number };
+
+/** Test requests sent from a Vercel preview or a local build are marked, so nobody chases them as real leads. */
+const isLive = () => typeof window !== "undefined" && /(^|\.)sanfran-cleaners\.com$/.test(window.location.hostname);
+
 const MAX_EDGE = 1800;
 
 /** Shrinks big phone photos before upload. Falls back to the original file if the browser can't decode it. */
@@ -53,14 +58,14 @@ async function uploadPhotos(files: File[]): Promise<string[]> {
   return results.filter((p): p is string => Boolean(p));
 }
 
-async function sendEmailAlert(lead: LeadInput, photoCount: number): Promise<boolean> {
+async function sendEmailAlert(lead: LeadInput, photoCount: number, photosMissing: number): Promise<boolean> {
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         access_key: WEB3FORMS_KEY,
-        subject: `New lead: ${lead.name}${lead.estimate ? ` ($${lead.estimate})` : ""}`,
+        subject: `${isLive() ? "" : "TEST, preview site. "}New lead: ${lead.name}${lead.estimate ? ` ($${lead.estimate})` : ""}`,
         from_name: "SanFranCleaners website",
         name: lead.name,
         phone: lead.phone,
@@ -69,7 +74,11 @@ async function sendEmailAlert(lead: LeadInput, photoCount: number): Promise<bool
         estimate: lead.estimate ? `$${lead.estimate}` : "(none)",
         zip: lead.zip || "(not given)",
         timeline: lead.timeline,
-        photos: photoCount ? `${photoCount} photo(s) in Supabase storage, bucket lead-photos` : "none",
+        photos: photosMissing
+          ? `${photosMissing} photo(s) did NOT upload. Ask the client to text them.`
+          : photoCount
+            ? `${photoCount} photo(s) in Supabase storage, bucket lead-photos`
+            : "none",
         message: lead.message || "(no message)",
       }),
     });
@@ -84,8 +93,9 @@ async function sendEmailAlert(lead: LeadInput, photoCount: number): Promise<bool
  * Uploads photos, saves the lead and emails an alert.
  * Counts as success if the database or the email worked, so one failing service never loses a lead.
  */
-export async function submitLead(lead: LeadInput): Promise<{ ok: boolean }> {
+export async function submitLead(lead: LeadInput): Promise<LeadResult> {
   const photos = lead.photos?.length ? await uploadPhotos(lead.photos).catch(() => []) : [];
+  const photosMissing = Math.min(lead.photos?.length ?? 0, 8) - photos.length;
   const [db, mail] = await Promise.all([
     supabase
       .from("leads")
@@ -105,7 +115,7 @@ export async function submitLead(lead: LeadInput): Promise<{ ok: boolean }> {
         ({ error }) => !error,
         () => false,
       ),
-    sendEmailAlert(lead, photos.length),
+    sendEmailAlert(lead, photos.length, photosMissing),
   ]);
-  return { ok: db || mail };
+  return { ok: db || mail, photosMissing };
 }

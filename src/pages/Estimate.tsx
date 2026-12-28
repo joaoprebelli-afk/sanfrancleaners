@@ -1,25 +1,19 @@
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
 import Estimator from "@/components/site/Estimator";
-import BeforeAfter from "@/components/site/BeforeAfter";
-import { Steps } from "@/components/site/Sections";
+import { StepList } from "@/components/site/Blocks";
 
-// Landing page for ads and the flyer QR code. Kept out of search results; the home page covers the same content.
+// Landing page for ads and the flyer QR code. Kept out of search results.
 const Estimate = () => (
   <Layout>
     <Seo
       title="Instant Estimate | SanFranCleaners"
-      description="Get an instant estimate for junk removal, a garage reset or house cleaning. San Francisco and the Peninsula."
+      description="Get an instant estimate for house cleaning in San Francisco and the Bay Area."
       path="/estimate"
       noindex
     />
-    <Estimator title="Your estimate in 30 seconds" />
-    <section className="band">
-      <div className="wrap max-w-3xl">
-        <BeforeAfter />
-      </div>
-    </section>
-    <Steps />
+    <Estimator title="Your estimate in 30 seconds" initialMode="cleaning" />
+    <StepList kind="house" title="How booking works" />
   </Layout>
 );
 

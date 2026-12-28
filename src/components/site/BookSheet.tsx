@@ -24,6 +24,7 @@ const BookSheet = ({ open, onOpenChange, total, serviceLabel, summary, zip, perV
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [photosMissing, setPhotosMissing] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ const BookSheet = ({ open, onOpenChange, total, serviceLabel, summary, zip, perV
     const phone = String(data.get("phone") || "").trim();
     setLoading(true);
     setError(null);
-    const { ok } = await submitLead({
+    const { ok, photosMissing: missing } = await submitLead({
       name: String(data.get("name") || "").trim(),
       phone,
       email: String(data.get("email") || "").trim(),
@@ -60,6 +61,7 @@ const BookSheet = ({ open, onOpenChange, total, serviceLabel, summary, zip, perV
       setError(`That didn't go through. Check your connection and try again, or text us at ${SITE.phoneDisplay}.`);
       return;
     }
+    setPhotosMissing(missing);
     setSentTo(phone);
   };
 
@@ -107,6 +109,15 @@ const BookSheet = ({ open, onOpenChange, total, serviceLabel, summary, zip, perV
                   We'll send your final price by text to <span className="font-semibold">{sentTo}</span>, or by email if you gave
                   one. Nothing is booked or charged until you say yes.
                 </p>
+                {photosMissing > 0 && (
+                  <p className="mt-3 rounded-xl bg-fog px-4 py-3 text-[15px] text-slate">
+                    Your request arrived, but the photos didn't upload. Please{" "}
+                    <a className="font-semibold underline underline-offset-2" href={smsHref("Hi, here are the photos for my request:")}>
+                      text them to us
+                    </a>
+                    .
+                  </p>
+                )}
                 <p className="mt-3 text-[15px] text-concrete">
                   Want it faster?{" "}
                   <a className="font-semibold text-slate underline underline-offset-2" href={smsHref("Hi, I just sent a request on your site.")}>

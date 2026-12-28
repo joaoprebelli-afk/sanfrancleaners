@@ -1,9 +1,9 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
-import AppRoutes, { PRERENDER_PATHS } from "./routes";
+import AppRoutes, { PRERENDER_PATHS, SITEMAP_PATHS } from "./routes";
 
-export { PRERENDER_PATHS };
+export { PRERENDER_PATHS, SITEMAP_PATHS };
 
 export function render(url: string) {
   const ctx: { helmet?: HelmetServerState } = {};

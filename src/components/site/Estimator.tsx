@@ -37,6 +37,7 @@ type Props = {
   lockMode?: boolean;
   title?: string;
   intro?: string;
+  initialType?: CleaningType;
 };
 
 const Toggle = ({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) => (
@@ -65,14 +66,14 @@ const GroupTitle = ({ children }: { children: React.ReactNode }) => (
   <h3 className="mb-2 mt-7 px-1 text-[15px] font-semibold text-concrete">{children}</h3>
 );
 
-const Estimator = ({ initialMode = "junk", initialService = null, lockMode = false, title, intro }: Props) => {
+const Estimator = ({ initialMode = "junk", initialService = null, lockMode = false, title, intro, initialType = "standard" }: Props) => {
   const [mode, setMode] = useState<Mode>(initialMode);
   const [service, setService] = useState<JunkService | null>(initialService);
   const [extras, setExtras] = useState<Partial<Record<JunkExtra, number>>>({});
   const [bins, setBins] = useState<Partial<Record<BinType, number>>>({});
   const [install, setInstall] = useState(false);
   const [size, setSize] = useState<CleaningSize>("two");
-  const [type, setType] = useState<CleaningType>("standard");
+  const [type, setType] = useState<CleaningType>(initialType);
   const [frequency, setFrequency] = useState<CleaningFrequency>("once");
   const [oven, setOven] = useState(false);
   const [fridge, setFridge] = useState(false);
@@ -126,8 +127,11 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
               "Prices for San Francisco and the Peninsula."}
           </p>
           <p className="mt-4 rounded-[14px] bg-white px-4 py-3 text-[15px] leading-snug text-slate ring-1 ring-line">
-            <span className="font-semibold">These are estimates.</span> The final price depends on your city, how much there is,
-            what the job needs and how far we drive. We send you the exact price by text or email before anything is booked.
+            <span className="font-semibold">These are estimates.</span>{" "}
+            {mode === "cleaning"
+              ? "The final price depends on your city, the size and condition of the home and what you need done."
+              : "The final price depends on your city, how much there is, what the job needs and how far we drive."}{" "}
+            We send you the exact price by text or email before anything is booked.
           </p>
         </div>
 
@@ -139,8 +143,8 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
                 value={mode}
                 onChange={setMode}
                 options={[
-                  { value: "junk", label: "Junk & garage" },
                   { value: "cleaning", label: "House cleaning" },
+                  { value: "junk", label: "Junk & garage" },
                 ]}
               />
             )}

@@ -5,41 +5,44 @@
 @tailwind utilities;
 
 /*
-  SanFranCleaners tokens
-  slate   #252C32  logo background, ink and dark surfaces
-  fog     #EDF0F2  cool SF-fog page bands
-  signal  #FF6A13  hi-vis orange, used only for actions and the live price
-  concrete#5F6A73  secondary text
-  line    #D6DCE1  hairlines and list separators
+  SanFranCleaners tokens. The palette comes from the street drawing: night bay, morning fog, one orange bucket.
+  slate    #0E303D  night bay: ink and dark surfaces
+  fog      #E9F2F1  morning fog: page bands
+  signal   #FF6A13  the mop bucket: actions and the live price only
+  concrete #4C646D  secondary text
+  line     #D2DFDF  hairlines and list separators
+  lamp     #FFD58F  lit windows, on dark surfaces only
 */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 207 15% 17%;
+    --foreground: 197 63% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 207 15% 17%;
+    --card-foreground: 197 63% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 207 15% 17%;
-    --primary: 207 15% 17%;
+    --popover-foreground: 197 63% 15%;
+    --primary: 197 63% 15%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 205 16% 94%;
-    --secondary-foreground: 207 15% 17%;
-    --muted: 205 16% 94%;
-    --muted-foreground: 207 9% 41%;
+    --secondary: 173 26% 93%;
+    --secondary-foreground: 197 63% 15%;
+    --muted: 173 26% 93%;
+    --muted-foreground: 196 18% 36%;
     --accent: 22 100% 54%;
-    --accent-foreground: 207 15% 17%;
+    --accent-foreground: 197 63% 15%;
     --destructive: 2 72% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 205 15% 86%;
-    --input: 205 15% 86%;
+    --border: 180 17% 85%;
+    --input: 180 17% 85%;
     --ring: 22 100% 54%;
     --radius: 14px;
 
-    --slate: 207 15% 17%;
-    --fog: 205 16% 94%;
+    --slate: 197 63% 15%;
+    --fog: 173 26% 93%;
     --signal: 22 100% 54%;
-    --concrete: 207 9% 41%;
-    --line: 205 15% 86%;
+    --concrete: 196 18% 36%;
+    --line: 180 17% 85%;
+
+    --lamp: 37 100% 78%;
 
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -85,24 +88,24 @@
 
 @layer components {
   .display {
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 0.98;
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
     text-wrap: balance;
   }
 
   .heading {
-    font-stretch: 112%;
-    font-weight: 750;
-    letter-spacing: -0.015em;
+    font-stretch: 100%;
+    font-weight: 680;
+    letter-spacing: -0.026em;
     line-height: 1.08;
     text-wrap: balance;
   }
 
   .price {
-    font-stretch: 118%;
-    font-weight: 800;
+    font-stretch: 100%;
+    font-weight: 720;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
@@ -138,6 +141,78 @@
 
   .btn-ghost {
     @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-[17px] font-semibold text-slate ring-1 ring-line transition-colors active:bg-fog;
+  }
+
+  .btn-light {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-[17px] font-semibold text-white ring-1 ring-white/45 transition-colors active:bg-white/10;
+  }
+
+  .h2 {
+    @apply heading text-[32px] text-slate sm:text-[44px];
+  }
+
+  .h3 {
+    @apply heading text-[22px] text-slate sm:text-[24px];
+  }
+
+  .textlink {
+    @apply font-semibold text-slate underline decoration-signal decoration-2 underline-offset-[5px];
+  }
+
+  /* Long-form guides */
+  .article > p,
+  .article > ul,
+  .article > ol {
+    @apply mt-4 text-[17px] leading-relaxed text-concrete sm:text-[18px];
+  }
+
+  .article > h2 {
+    @apply heading mt-12 text-[27px] text-slate sm:text-[32px];
+  }
+
+  .article > ul,
+  .article > ol {
+    @apply space-y-2 pl-5;
+  }
+
+  .article > ul {
+    @apply list-disc marker:text-signal;
+  }
+
+  .article > ol {
+    @apply list-decimal marker:font-semibold marker:text-slate;
+  }
+
+  .article a:not([class]) {
+    @apply font-semibold text-slate underline decoration-signal decoration-2 underline-offset-4;
+  }
+
+  .article strong {
+    @apply font-semibold text-slate;
+  }
+
+  .scene-fade {
+    animation: scene 0.45s ease-out;
+  }
+
+  @keyframes scene {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-fade {
+      animation: none;
+    }
+  }
+
+  @media print {
+    header,
+    footer,
+    .no-print {
+      display: none !important;
+    }
   }
 
   .pb-safe {

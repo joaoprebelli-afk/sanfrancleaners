@@ -8,7 +8,7 @@ const NotFound = () => (
     <section className="band">
       <div className="wrap max-w-xl">
         <h1 className="display text-[44px] text-slate">This page moved or never existed.</h1>
-        <p className="prose-copy mt-4">Everything is on the home page, including prices.</p>
+        <p className="prose-copy mt-4">Start from the home page to find prices, areas and guides.</p>
         <Link to="/" className="btn-signal mt-8">
           Go to the home page
         </Link>

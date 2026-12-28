@@ -11,16 +11,16 @@ export const faqSchema = (items: QA[]) => ({
 /** Native details/summary so every answer is in the HTML for search engines and works without JavaScript. */
 const Faq = ({ items, title = "Questions people ask us" }: { items: QA[]; title?: string }) => (
   <section className="band" id="faq">
-    <div className="wrap max-w-3xl">
-      <h2 className="heading text-[30px] text-slate sm:text-[40px]">{title}</h2>
-      <div className="group-list mt-8">
+    <div className="wrap grid gap-8 lg:grid-cols-[0.6fr_1fr] lg:gap-16">
+      <h2 className="h2">{title}</h2>
+      <div className="border-t border-line">
         {items.map((f) => (
-          <details key={f.q} className="group">
-            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-[17px] font-semibold text-slate [&::-webkit-details-marker]:hidden">
+          <details key={f.q} className="group border-b border-line">
+            <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[18px] font-semibold leading-snug text-slate sm:text-[20px] [&::-webkit-details-marker]:hidden">
               {f.q}
-              <ChevronDown className="h-5 w-5 flex-shrink-0 text-concrete transition-transform group-open:rotate-180" />
+              <ChevronDown className="h-6 w-6 flex-shrink-0 text-signal transition-transform group-open:rotate-180" />
             </summary>
-            <p className="px-4 pb-4 text-[16px] leading-relaxed text-concrete">{f.a}</p>
+            <p className="max-w-[62ch] pb-6 text-[17px] leading-relaxed text-concrete">{f.a}</p>
           </details>
         ))}
       </div>
