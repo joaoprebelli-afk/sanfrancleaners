@@ -240,10 +240,10 @@ export const AREAS: Area[] = [
     lead: "Westlake's long rows of houses, and the practices, studios and offices near the shopping centers.",
     streets: ["Westlake", "Serramonte", "John Daly Boulevard", "Mission Street", "Gellert Boulevard"],
     homes: {
-      h: "Bigger families, busier kitchens",
+      h: "Full houses, busy kitchens",
       p: [
         "Henry Doelger built Westlake after World War II in long rows of boxy houses, with the garage under the living room. Many share the same few layouts, so we know where to start: upstairs at the back, finishing at the garage stairs.",
-        "What changes is how many people live there. With parents, kids and grandparents under one roof, the kitchen and bathrooms get used all day. Weekly visits make more sense here than one big clean a month.",
+        "What changes is how many people live there. When four or five people share one kitchen and two bathrooms, a clean every week does more for you than one big clean a month.",
       ],
     },
     offices: {
