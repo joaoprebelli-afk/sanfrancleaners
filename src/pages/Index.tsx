@@ -41,7 +41,7 @@ const Index = () => (
       schema={[cleaningBusiness, faqSchema(HOME_PAGE_FAQ)]}
     />
 
-    <section className="overflow-hidden bg-sun text-slate">
+    <section className="overflow-x-clip bg-sun text-slate">
       <div className="wrap grid pt-5 sm:pt-12 lg:grid-cols-[1fr_1.12fr] lg:items-end lg:gap-6">
         <div className="lg:pb-20">
           <h1 className="display text-[47px] min-[400px]:text-[52px] sm:text-[80px]">Office and house cleaning in San&nbsp;Francisco</h1>

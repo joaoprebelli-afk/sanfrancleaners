@@ -354,7 +354,7 @@ const FOAM: [number, number, number][] = [
 export const Foam = ({ className }: { className: string }) => {
   const id = `foam${useId().replace(/:/g, "")}`;
   return (
-    <svg aria-hidden className={`-mb-0.5 block h-[48px] w-full ${className}`}>
+    <svg aria-hidden overflow="visible" className={`-mb-px block h-[46px] w-full ${className}`} style={{ clipPath: "inset(0 0 -4px 0)" }}>
       <defs>
         <g id={id} fill="currentColor">
           {FOAM.map(([x, y, r]) => (
