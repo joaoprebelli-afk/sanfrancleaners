@@ -1,7 +1,7 @@
 import type { QA } from "@/components/site/Faq";
 import { PRICING } from "@/lib/estimate";
 import { SITE } from "@/lib/site";
-import type { SERVICE_SCENES } from "@/components/street/scenes";
+import type { ArtName } from "@/components/art/Art";
 
 export type Row = { task: string; once: string; twice: string };
 
@@ -47,7 +47,7 @@ export const OFFICE_FAQ: QA[] = [
 export type Niche = {
   path: string;
   nav: string;
-  scene: keyof typeof SERVICE_SCENES;
+  art: ArtName;
   kind: "Dental or medical" | "Fitness studio" | "Salon or spa";
   title: string;
   description: string;
@@ -64,7 +64,7 @@ export const NICHES: Niche[] = [
   {
     path: "/dental-office-cleaning",
     nav: "Dental offices",
-    scene: "dental",
+    art: "spray",
     kind: "Dental or medical",
     title: "Dental Office Cleaning in San Francisco | SanFranCleaners",
     description:
@@ -106,7 +106,7 @@ export const NICHES: Niche[] = [
   {
     path: "/fitness-studio-cleaning",
     nav: "Yoga and fitness studios",
-    scene: "studio",
+    art: "bucket",
     kind: "Fitness studio",
     title: "Yoga & Fitness Studio Cleaning in San Francisco | SanFranCleaners",
     description:
@@ -148,7 +148,7 @@ export const NICHES: Niche[] = [
   {
     path: "/salon-spa-cleaning",
     nav: "Salons and spas",
-    scene: "salon",
+    art: "broom",
     kind: "Salon or spa",
     title: "Salon & Spa Cleaning in San Francisco | SanFranCleaners",
     description:
@@ -217,10 +217,10 @@ export const HOUSE_FAQ: QA[] = [cleaningIncluded, types, recurring, priceFinal, 
 export const HOME_PAGE_FAQ: QA[] = [
   OFFICE_FAQ[0],
   OFFICE_FAQ[1],
-  { q: "How much does house cleaning cost?", a: `From $${PRICING.cleaning.base.studio} for a studio or one-bedroom, bathroom included. A two-bedroom starts at $${PRICING.cleaning.base.two} and a three-bedroom at $${PRICING.cleaning.base.three}. The calculator shows deep and move-out prices, and we confirm the final price before you book.` },
+  { q: "How much does house cleaning cost?", a: `From $${PRICING.cleaning.base.studio} for a studio, bathroom included. A one-bedroom starts at $${PRICING.cleaning.base.one}, a two-bedroom starts at $${PRICING.cleaning.base.two} and a three-bedroom at $${PRICING.cleaning.base.three}. The calculator shows deep and move-out prices, and we confirm the final price before you book.` },
   recurring,
   { q: "Where do you work?", a: "Offices in San Francisco, Daly City, South San Francisco and nearby Peninsula cities. House cleaning across the Bay Area." },
-  { q: "Who will I talk to?", a: "John, who runs SanFranCleaners. He does the walkthroughs, sends the prices and answers the phone. Experienced cleaners do the visits." },
+  { q: "Who will I talk to?", a: "John, who runs SanFranCleaners. He does the walkthroughs, sends the prices and answers your texts. Experienced cleaners do the visits." },
   pay,
 ];
 

@@ -102,7 +102,7 @@ const BookSheet = ({ open, onOpenChange, total, serviceLabel, summary, zip, perV
           <div className="overflow-y-auto overscroll-contain px-5 pb-safe">
             {sentTo ? (
               <div className="pb-6 pt-2">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-signal">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sun">
                   <Check className="h-7 w-7 text-slate" strokeWidth={3} />
                 </span>
                 <p className="mt-4 text-[17px] text-slate">

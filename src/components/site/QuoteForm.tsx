@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import Segmented from "./Segmented";
+import { Foam } from "@/components/art/Art";
 import type { LeadInput } from "@/lib/submitLead";
 import { SITE, smsHref, telHref } from "@/lib/site";
 
@@ -58,20 +59,20 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
   };
 
   return (
-    <section id="quote" className="bg-slate py-16 text-white sm:py-24">
+    <section id="quote" className="bg-slate pt-16 text-white sm:pt-24">
       <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
         <div>
-          <h2 className="heading text-[34px] sm:text-[48px]">{title}</h2>
+          <h2 className="heading text-[42px] text-lamp sm:text-[60px]">{title}</h2>
           <p className="mt-4 max-w-[42ch] text-[18px] leading-relaxed text-white/80">
-            {intro ?? "Tell us about the space. John calls or texts to set up a 10-minute walkthrough, then sends a flat price per visit."}
+            {intro ?? "Tell us about the space. John writes back to set up a 10-minute walkthrough, then sends a flat price per visit."}
           </p>
-          <p className="mt-8 text-[16px] text-white/70">Would you rather talk?</p>
-          <a href={telHref} className="heading mt-1 inline-block py-1 text-[30px] text-lamp sm:text-[36px]">
+          <p className="mt-8 text-[16px] text-white/70">Rather just text?</p>
+          <a href={smsHref("Hi! I'd like a quote for cleaning our office.")} className="heading mt-1 inline-block py-1 text-[32px] text-white sm:text-[40px]">
             {SITE.phoneDisplay}
           </a>
           <p className="mt-2 text-[16px] text-white/75">
-            <a href={smsHref("Hi! I'd like a quote for cleaning our office.")} className="inline-block py-1.5 underline underline-offset-4">
-              Send a text
+            <a href={telHref} className="inline-block py-1.5 underline underline-offset-4">
+              Call
             </a>{" "}
             or write to{" "}
             <a href={`mailto:${SITE.email}`} className="inline-block py-1.5 underline underline-offset-4">
@@ -80,15 +81,15 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
           </p>
         </div>
 
-        <div ref={card} className="rounded-[22px] bg-white p-5 text-slate sm:p-8" aria-live="polite">
+        <div ref={card} className="rounded-[16px] bg-white p-5 text-slate sm:p-8" aria-live="polite">
           {state === "sent" ? (
             <div className="py-10">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-signal">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sun">
                 <Check className="h-7 w-7 text-slate" strokeWidth={3} />
               </span>
               <p className="heading mt-5 text-[26px]">Request sent</p>
               <p className="mt-2 text-[17px] leading-relaxed text-concrete">
-                John will contact you{phone && ` at ${phone}`} to set up the walkthrough. Nothing is booked until you say yes to a price.
+                John will write to you{phone && ` at ${phone}`} to set up the walkthrough. Nothing is booked until you say yes to a price.
               </p>
             </div>
           ) : (
@@ -99,7 +100,7 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
                   {KINDS.map((k) => (
                     <label key={k} className="cursor-pointer">
                       <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="peer sr-only" />
-                      <span className="flex min-h-[44px] items-center rounded-full px-4 text-[15px] font-medium text-slate ring-1 ring-inset ring-line peer-checked:bg-slate peer-checked:text-white peer-checked:ring-slate peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
+                      <span className="flex min-h-[44px] items-center rounded-[10px] px-4 text-[16px] font-bold text-slate ring-2 ring-inset ring-slate/25 peer-checked:bg-slate peer-checked:text-white peer-checked:ring-slate peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
                         {k}
                       </span>
                     </label>
@@ -178,6 +179,7 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
           )}
         </div>
       </div>
+      <Foam className="mt-14 text-sun sm:mt-20" />
     </section>
   );
 };

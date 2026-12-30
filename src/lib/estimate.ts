@@ -32,11 +32,12 @@ export const PRICING = {
     black: { label: "HDX 27 gal, black with yellow lid", price: 16 },
     clear: { label: "HDX clear bin with lid", price: 25 },
   },
+  // Set against published San Francisco prices on Dec 29, 2026: under the average for each size, above the cheapest.
   cleaning: {
-    base: { studio: 140, two: 170, three: 220 },
-    type: { standard: 1, deep: 1.5, moveout: 1.8 },
+    base: { studio: 150, one: 170, two: 210, three: 280 },
+    type: { standard: 1, deep: 1.4, moveout: 1.6 },
     extras: { oven: 30, fridge: 50 },
-    frequency: { once: 0, biweekly: 0.1, weekly: 0.2 },
+    frequency: { once: 0, biweekly: 0.1, weekly: 0.15 },
   },
 } as const;
 

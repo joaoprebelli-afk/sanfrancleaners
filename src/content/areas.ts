@@ -1,10 +1,20 @@
 import type { QA } from "@/components/site/Faq";
-import type { AREA_SCENES } from "@/components/street/scenes";
+import { PRICING } from "@/lib/estimate";
+import type { ArtName } from "@/components/art/Art";
 
-export type AreaSlug = keyof typeof AREA_SCENES;
+export type AreaSlug =
+  | "marina-cow-hollow"
+  | "noe-valley"
+  | "nob-hill-russian-hill"
+  | "sunset-west-portal"
+  | "mission-bernal-heights"
+  | "soma"
+  | "daly-city"
+  | "south-san-francisco";
 
 export type Area = {
   slug: AreaSlug;
+  art: ArtName;
   name: string;
   short: string;
   title: string;
@@ -22,6 +32,7 @@ export type Area = {
 export const AREAS: Area[] = [
   {
     slug: "marina-cow-hollow",
+    art: "spray",
     name: "Marina and Cow Hollow",
     short: "Stucco homes by the bay, studios and spas on Chestnut and Union",
     title: "House & Office Cleaning in the Marina and Cow Hollow, SF",
@@ -57,6 +68,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "noe-valley",
+    art: "broom",
     name: "Noe Valley",
     short: "Victorian and Edwardian rows, small practices on 24th Street",
     title: "House & Office Cleaning in Noe Valley, San Francisco",
@@ -92,6 +104,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "nob-hill-russian-hill",
+    art: "keys",
     name: "Nob Hill and Russian Hill",
     short: "Apartment buildings, move-outs and ground-floor offices",
     title: "Apartment & Office Cleaning in Nob Hill and Russian Hill, SF",
@@ -121,12 +134,13 @@ export const AREAS: Area[] = [
     access: "Parking on the hill is tight at any hour. Buildings with a loading zone, a freight elevator or a front desk make it easier, so send us the building's rules if there are any.",
     faq: [
       { q: "Does my building need anything from you first?", a: "Some buildings ask for a name, a time window or an elevator booking. Ask your manager and forward us the message. We'll tell you before you book if we can't meet a requirement." },
-      { q: "How much is a studio?", a: "The estimate for a studio or one-bedroom starts at $140 for a standard clean, bathroom included. The house cleaning page shows deep and move-out prices too." },
+      { q: "How much is a studio?", a: `The estimate starts at $${PRICING.cleaning.base.studio} for a standard clean, bathroom included. A one-bedroom starts at $${PRICING.cleaning.base.one}. The house cleaning page shows deep and move-out prices too.` },
     ],
     near: ["marina-cow-hollow", "soma", "mission-bernal-heights"],
   },
   {
     slug: "sunset-west-portal",
+    art: "pane",
     name: "Sunset, Parkside and West Portal",
     short: "Row houses over the garage, fog, sand and moisture",
     title: "House & Office Cleaning in the Sunset, Parkside and West Portal",
@@ -162,6 +176,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "mission-bernal-heights",
+    art: "sponge",
     name: "Mission and Bernal Heights",
     short: "Shared flats, storefront studios and shops",
     title: "House & Office Cleaning in the Mission and Bernal Heights, SF",
@@ -197,6 +212,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "soma",
+    art: "bucket",
     name: "SoMa",
     short: "Open-plan offices, lofts and converted warehouses",
     title: "Office & Loft Cleaning in SoMa, San Francisco",
@@ -232,6 +248,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "daly-city",
+    art: "box",
     name: "Daly City",
     short: "Westlake homes, practices near the shopping centers",
     title: "House & Office Cleaning in Daly City and Westlake",
@@ -267,6 +284,7 @@ export const AREAS: Area[] = [
   },
   {
     slug: "south-san-francisco",
+    art: "bucket",
     name: "South San Francisco",
     short: "Grand Avenue, Westborough and offices off El Camino",
     title: "Office & House Cleaning in South San Francisco",

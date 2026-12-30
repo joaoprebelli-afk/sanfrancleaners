@@ -11,7 +11,7 @@ const Quote = () => (
       path="/quote"
     />
     <h1 className="sr-only">Get a cleaning quote</h1>
-    <section className="bg-lamp">
+    <section className="bg-sun">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3.5 text-[17px] text-slate">
         <span className="font-semibold">Is it for your home?</span>
         <Link to="/house-cleaning#price" className="inline-block py-1.5 font-semibold underline underline-offset-4">

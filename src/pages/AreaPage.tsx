@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
-import SceneHero from "@/components/site/SceneHero";
+import PageHero from "@/components/site/PageHero";
 import Faq, { faqSchema } from "@/components/site/Faq";
 import QuoteForm from "@/components/site/QuoteForm";
-import { AreaGrid } from "@/components/site/Blocks";
+import { AreaList } from "@/components/site/Blocks";
 import { crumbs, service } from "@/components/site/schema";
-import { AREA_SCENES } from "@/components/street/scenes";
 import type { Area } from "@/content/areas";
 import { PRICING } from "@/lib/estimate";
 
@@ -27,9 +26,9 @@ const AreaPage = ({ a }: { a: Area }) => {
           ]),
         ]}
       />
-      <SceneHero
-        scene={AREA_SCENES[a.slug]}
-        label={`Drawing of typical buildings in ${a.name}`}
+      <PageHero
+        tone="sun"
+        art={a.art}
         crumbs={[{ to: "/areas", label: "Areas" }]}
         here={a.name}
         title={`Cleaning in ${a.name}`}
@@ -38,10 +37,10 @@ const AreaPage = ({ a }: { a: Area }) => {
         <Link to="/house-cleaning#price" className="btn-signal">
           House price
         </Link>
-        <a href="#quote" className="btn-ghost ring-slate/30">
+        <a href="#quote" className="btn-ghost">
           Office quote
         </a>
-      </SceneHero>
+      </PageHero>
 
       <section className="band">
         <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-16">
@@ -71,7 +70,7 @@ const AreaPage = ({ a }: { a: Area }) => {
             <dl className="mt-6 border-t border-slate/15">
               {a.focus.map((f) => (
                 <div key={f.t} className="border-b border-slate/15 py-4">
-                  <dt className="text-[20px] font-semibold text-slate">{f.t}</dt>
+                  <dt className="heading text-[22px] text-slate">{f.t}</dt>
                   <dd className="mt-0.5 text-[17px] text-concrete">{f.d}</dd>
                 </div>
               ))}
@@ -88,11 +87,11 @@ const AreaPage = ({ a }: { a: Area }) => {
 
       <Faq items={a.faq} title="Good to know" />
 
-      <section className="pb-16 sm:pb-24">
+      <section className="band">
         <div className="wrap">
-          <h2 className="h3">Nearby</h2>
+          <h2 className="h2">Nearby</h2>
           <div className="mt-6">
-            <AreaGrid only={a.near} />
+            <AreaList only={a.near} />
           </div>
         </div>
       </section>

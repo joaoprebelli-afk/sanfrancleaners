@@ -1,4 +1,4 @@
-import { Suspense, lazy, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Check } from "lucide-react";
 import Segmented from "./Segmented";
 import Stepper from "./Stepper";
@@ -27,7 +27,7 @@ const JUNK_ORDER: JunkService[] = ["donation", "carload", "double", "bigitem", "
 const EXTRA_ORDER: JunkExtra[] = ["fridge", "appliance", "mattress", "tire"];
 const BIN_ORDER: BinType[] = ["black", "clear"];
 
-const SIZE_LABELS: Record<CleaningSize, string> = { studio: "Studio / 1 bd", two: "2 bd", three: "3 bd" };
+const SIZE_LABELS: Record<CleaningSize, string> = { studio: "Studio", one: "1 bed", two: "2 beds", three: "3 beds" };
 const TYPE_LABELS: Record<CleaningType, string> = { standard: "Standard", deep: "Deep", moveout: "Move-out" };
 const FREQ_LABELS: Record<CleaningFrequency, string> = { once: "One time", biweekly: "Every 2 wks", weekly: "Weekly" };
 
@@ -72,7 +72,7 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
   const [extras, setExtras] = useState<Partial<Record<JunkExtra, number>>>({});
   const [bins, setBins] = useState<Partial<Record<BinType, number>>>({});
   const [install, setInstall] = useState(false);
-  const [size, setSize] = useState<CleaningSize>("two");
+  const [size, setSize] = useState<CleaningSize>("one");
   const [type, setType] = useState<CleaningType>(initialType);
   const [frequency, setFrequency] = useState<CleaningFrequency>("once");
   const [oven, setOven] = useState(false);
@@ -80,6 +80,17 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
   const [zip, setZip] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetUsed, setSheetUsed] = useState(false);
+
+  // The home page price board passes its choices in the address. Read them after hydration.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const has = <T extends object>(o: T, k: string | null): k is Extract<keyof T, string> => k !== null && Object.keys(o).includes(k);
+    const [s, t, f] = [q.get("size"), q.get("type"), q.get("often")];
+    if (has(SIZE_LABELS, s)) setSize(s);
+    if (has(TYPE_LABELS, t)) setType(t);
+    if (has(FREQ_LABELS, f)) setFrequency(f);
+  }, []);
+
   const openSheet = () => {
     setSheetUsed(true);
     setSheetOpen(true);
@@ -121,7 +132,7 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
     <section id="price" className="band bg-fog">
       <div className="wrap">
         <div className="max-w-2xl">
-          <h2 className="heading text-[30px] text-slate sm:text-[40px]">{title ?? "Pick what you need. See your estimate."}</h2>
+          <h2 className="heading text-[36px] text-slate sm:text-[52px]">{title ?? "Pick what you need. See your estimate."}</h2>
           <p className="prose-copy mt-3">
             {intro ??
               "Prices for San Francisco and the Peninsula."}
@@ -267,7 +278,7 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
                   onChange={setFrequency}
                   options={(Object.keys(FREQ_LABELS) as CleaningFrequency[]).map((k) => ({ value: k, label: FREQ_LABELS[k] }))}
                 />
-                <p className="mt-2 px-1 text-[14px] text-concrete">Every 2 weeks saves 10%. Weekly saves 20%.</p>
+                <p className="mt-2 px-1 text-[14px] text-concrete">Every 2 weeks saves {PRICING.cleaning.frequency.biweekly * 100}%. Weekly saves {PRICING.cleaning.frequency.weekly * 100}%.</p>
 
                 <GroupTitle>Add-ons</GroupTitle>
                 <div className="group-list">
@@ -304,14 +315,14 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
           <aside className="hidden lg:sticky lg:top-24 lg:block">
             <div className="rounded-[20px] bg-slate p-6 text-white">
               <p className="text-[15px] text-white/70">{ready ? serviceLabel : "Your estimate"}</p>
-              <p className={`price mt-1 leading-none ${ready ? "text-[56px]" : "text-[40px] text-white/80"}`} aria-live="polite">
+              <p className={`price mt-1 leading-none ${ready ? "text-[84px] text-lamp" : "text-[44px] text-lamp"}`} aria-live="polite">
                 {ready ? `$${total}` : "From $99"}
                 {perVisit && <span className="ml-1 text-[17px] font-semibold tracking-normal text-white/70">per visit</span>}
               </p>
               {(!ready || summary !== serviceLabel) && (
                 <p className="mt-3 text-[15px] leading-snug text-white/80">{ready ? summary : "Pick a service on the left."}</p>
               )}
-              <button type="button" disabled={!ready} onClick={openSheet} className="btn-signal mt-6 w-full disabled:bg-white/15 disabled:text-white/60 disabled:opacity-100">
+              <button type="button" disabled={!ready} onClick={openSheet} className="btn-sun mt-6 w-full disabled:bg-white/15 disabled:text-white/60 disabled:opacity-100">
                 Get my final price
               </button>
               <p className="mt-3 text-[13px] text-white/60">Estimate only. We send the final price by text or email. No payment now.</p>
@@ -321,30 +332,30 @@ const Estimator = ({ initialMode = "junk", initialService = null, lockMode = fal
       </div>
 
       {/* Mobile price bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/90 backdrop-blur-xl pb-safe lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 bg-slate pb-safe text-white lg:hidden">
         <div className="wrap flex items-center gap-3 pt-3">
           <div className="min-w-0 flex-1">
             {ready ? (
               <>
-                <p className="price text-[28px] leading-none text-slate" aria-live="polite">
+                <p className="price text-[34px] leading-none text-lamp" aria-live="polite">
                   ${total}
-                  {perVisit && <span className="ml-1 text-[14px] font-semibold tracking-normal text-concrete">/visit</span>}
+                  {perVisit && <span className="ml-1 text-[14px] font-semibold tracking-normal text-white">/visit</span>}
                 </p>
-                <p className="mt-1 truncate text-[14px] text-concrete">Estimate, {serviceLabel}</p>
+                <p className="mt-1 truncate text-[14px] text-white/85">Estimate, {serviceLabel}</p>
               </>
             ) : (
-              <p className="text-[15px] leading-snug text-slate">
+              <p className="text-[15px] leading-snug">
                 Junk removal from <span className="price">$99</span>
-                <span className="block text-concrete">Pick a service to see yours</span>
+                <span className="block text-white/85">Pick a service to see yours</span>
               </p>
             )}
           </div>
           {ready ? (
-            <button type="button" onClick={openSheet} className="btn-signal flex-shrink-0">
+            <button type="button" onClick={openSheet} className="btn-sun flex-shrink-0">
               Get price
             </button>
           ) : (
-            <a href="#price" className="btn-signal flex-shrink-0">
+            <a href="#price" className="btn-sun flex-shrink-0">
               See prices
             </a>
           )}

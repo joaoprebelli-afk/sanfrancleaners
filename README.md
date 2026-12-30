@@ -5,7 +5,7 @@ Website for SanFranCleaners: office and house cleaning in San Francisco and near
 - **Pages:** one list in `src/routes.tsx` drives the router, the static HTML and `sitemap.xml`.
 - **Text:** `src/content/` has the neighborhoods, the business types, the guides list and the FAQs.
 - **House prices:** `src/lib/estimate.ts`, nowhere else.
-- **The street drawing:** `src/components/street/`. Night means offices, day means homes.
+- **Drawings and foam lines:** `src/components/art/Art.tsx`. Colors and type are described at the top of `src/index.css`.
 - **Leads:** `src/lib/submitLead.ts` saves to Supabase and emails the inbox. If one fails, the other still counts. Requests from a preview are marked TEST.
 
 ```

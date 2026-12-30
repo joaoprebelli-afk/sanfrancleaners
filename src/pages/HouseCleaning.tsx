@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
-import SceneHero from "@/components/site/SceneHero";
+import PageHero from "@/components/site/PageHero";
 import Estimator from "@/components/site/Estimator";
 import Faq, { faqSchema } from "@/components/site/Faq";
-import { AreaGrid, StepList } from "@/components/site/Blocks";
+import { AreaList, StepList } from "@/components/site/Blocks";
 import { cleaningBusiness, crumbs, service } from "@/components/site/schema";
-import { SERVICE_SCENES } from "@/components/street/scenes";
 import { HOUSE_FAQ } from "@/content/services";
 import { PRICING } from "@/lib/estimate";
 import { smsHref } from "@/lib/site";
@@ -34,9 +33,10 @@ const HouseCleaning = () => (
         crumbs([["House cleaning", "/house-cleaning"]]),
       ]}
     />
-    <SceneHero
-      scene={SERVICE_SCENES.house}
-      label="A row of colorful San Francisco houses in daylight"
+    <PageHero
+      tone="soap"
+      art="spray"
+      next="text-fog"
       here="House cleaning"
       title="House cleaning in San Francisco"
       lead={`Pick your home size and see the price, from $${C.base.studio} with the bathroom included. Weekly, every two weeks or just once.`}
@@ -44,10 +44,10 @@ const HouseCleaning = () => (
       <a href="#price" className="btn-signal">
         See my price
       </a>
-      <a href={smsHref("Hi! I'd like a house cleaning price.")} className="btn-ghost ring-slate/30">
+      <a href={smsHref("Hi! I'd like a house cleaning price.")} className="btn-ghost">
         Text us
       </a>
-    </SceneHero>
+    </PageHero>
     <Estimator title="Your house cleaning price" initialMode="cleaning" lockMode intro="Per visit, anywhere in the Bay Area." />
 
     <section className="band">
@@ -59,7 +59,7 @@ const HouseCleaning = () => (
         <dl className="border-t border-line">
           {ROOMS.map((r) => (
             <div key={r.t} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[190px_1fr] sm:gap-6">
-              <dt className="text-[19px] font-semibold text-slate">{r.t}</dt>
+              <dt className="heading text-[22px] text-slate">{r.t}</dt>
               <dd className="text-[17px] leading-relaxed text-concrete">{r.d}</dd>
             </div>
           ))}
@@ -76,16 +76,14 @@ const HouseCleaning = () => (
       </div>
     </section>
 
-    <section className="bg-fog">
-      <StepList kind="house" title="How booking works" />
-    </section>
+    <StepList kind="house" title="From price to clean" />
 
-    <section className="band">
+    <section className="band bg-sun">
       <div className="wrap">
         <h2 className="h2">Find your neighborhood</h2>
-        <p className="prose-copy mt-4 sm:text-[18px]">House cleaning covers the whole Bay Area. Here is what we look for in each neighborhood.</p>
+        <p className="mt-4 max-w-[62ch] text-[18px] leading-relaxed text-slate">House cleaning covers the whole Bay Area. Here is what we look for in each neighborhood.</p>
         <div className="mt-9">
-          <AreaGrid />
+          <AreaList />
         </div>
       </div>
     </section>

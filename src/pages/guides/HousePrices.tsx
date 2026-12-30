@@ -12,7 +12,7 @@ const HousePrices = () => (
     action="/house-cleaning#price"
     answer={
       <p>
-        A standard clean starts at ${C.base.studio} for a studio or one-bedroom, ${C.base.two} for two bedrooms and ${C.base.three} for three. Deep and move-out cleans cost more because they take longer. These are our prices, not a citywide average.
+        A standard clean starts at ${C.base.studio} for a studio, ${C.base.one} for one bedroom, ${C.base.two} for two bedrooms and ${C.base.three} for three. Deep and move-out cleans cost more because they take longer. These are our prices, not a citywide average.
       </p>
     }
   >
@@ -24,10 +24,11 @@ const HousePrices = () => (
       Bathrooms are included. Inside the oven adds ${C.extras.oven} and inside the fridge adds ${C.extras.fridge}. The number is an estimate, and we confirm the final price before you book.
     </p>
     <h2>What regular visits cost</h2>
-    <div className="mt-5 grid gap-px overflow-hidden rounded-[18px] bg-line sm:grid-cols-3">
+    <div className="mt-5 grid gap-px overflow-hidden rounded-[18px] bg-line sm:grid-cols-2">
       {(
         [
-          ["studio", "Studio or 1 bedroom"],
+          ["studio", "Studio"],
+          ["one", "1 bedroom"],
           ["two", "2 bedrooms"],
           ["three", "3 bedrooms"],
         ] as [CleaningSize, string][]

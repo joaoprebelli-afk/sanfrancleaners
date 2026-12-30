@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
-import SceneHero from "@/components/site/SceneHero";
+import PageHero from "@/components/site/PageHero";
 import Faq, { faqSchema } from "@/components/site/Faq";
 import QuoteForm from "@/components/site/QuoteForm";
 import { Dots } from "@/components/site/Blocks";
 import { crumbs, service } from "@/components/site/schema";
-import { SERVICE_SCENES } from "@/components/street/scenes";
 import { NICHES, type Niche as NicheData } from "@/content/services";
 import { smsHref } from "@/lib/site";
 
@@ -25,22 +24,21 @@ const Niche = ({ n }: { n: NicheData }) => (
         ]),
       ]}
     />
-    <SceneHero
-      night
-      scene={SERVICE_SCENES[n.scene]}
-      label={`${n.nav} on a San Francisco street at night, lit from inside`}
+    <PageHero
+      tone="ink"
+      art={n.art}
       crumbs={[{ to: "/office-cleaning", label: "Office cleaning" }]}
       here={n.nav}
       title={n.h1}
       lead={n.lead}
     >
-      <a href="#quote" className="btn-signal">
+      <a href="#quote" className="btn-sun">
         Request a walkthrough
       </a>
       <a href={smsHref(`Hi! I'd like a cleaning quote (${n.nav.toLowerCase()}).`)} className="btn-light max-sm:hidden">
         Text John
       </a>
-    </SceneHero>
+    </PageHero>
 
     <section className="band">
       <div className="wrap grid gap-6 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -88,7 +86,7 @@ const Niche = ({ n }: { n: NicheData }) => (
 
     <Faq items={n.faq} title="Good to know" />
 
-    <section className="pb-14 sm:pb-20">
+    <section className="pb-14 pt-14 sm:pb-20 sm:pt-20">
       <div className="wrap flex flex-wrap items-baseline gap-x-7 gap-y-2 text-[18px]">
         <span className="text-concrete">We also clean</span>
         {NICHES.filter((x) => x.path !== n.path).map((x) => (

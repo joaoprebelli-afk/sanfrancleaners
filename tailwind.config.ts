@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Archivo Variable"', "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+        sans: ['"Figtree Variable"', "-apple-system", "BlinkMacSystemFont", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -52,6 +52,8 @@ export default {
         },
         slate: "hsl(var(--slate) / <alpha-value>)",
         fog: "hsl(var(--fog) / <alpha-value>)",
+        sun: "hsl(var(--sun) / <alpha-value>)",
+        soap: "hsl(var(--soap) / <alpha-value>)",
         signal: "hsl(var(--signal) / <alpha-value>)",
         concrete: "hsl(var(--concrete) / <alpha-value>)",
         line: "hsl(var(--line) / <alpha-value>)",

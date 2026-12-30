@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
-import SceneHero from "@/components/site/SceneHero";
+import PageHero from "@/components/site/PageHero";
 import Faq, { faqSchema } from "@/components/site/Faq";
 import QuoteForm from "@/components/site/QuoteForm";
-import { AreaGrid, GuideList, PlanTable, StepList } from "@/components/site/Blocks";
+import { AreaList, GuideList, PlanTable, StepList } from "@/components/site/Blocks";
 import { cleaningBusiness, crumbs, service } from "@/components/site/schema";
-import Street, { SKY } from "@/components/street/Street";
-import { SERVICE_SCENES } from "@/components/street/scenes";
+import { Art } from "@/components/art/Art";
 import { GUIDES } from "@/content/guides";
 import { NICHES, OFFICE_FAQ } from "@/content/services";
 import { smsHref } from "@/lib/site";
@@ -23,21 +22,20 @@ const OfficeCleaning = () => (
       path="/office-cleaning"
       schema={[cleaningBusiness, service("Office cleaning", DESC, "/office-cleaning"), faqSchema(OFFICE_FAQ), crumbs([["Office cleaning", "/office-cleaning"]])]}
     />
-    <SceneHero
-      night
-      scene={SERVICE_SCENES.office}
-      label="A row of small San Francisco offices at night, lit from inside"
+    <PageHero
+      tone="ink"
+      art="bucket"
       here="Office cleaning"
       title="Office cleaning in San Francisco"
       lead="For small offices that need one or two good cleans a week. We come after you close, and you pay one flat price per visit."
     >
-      <a href="#quote" className="btn-signal">
+      <a href="#quote" className="btn-sun">
         Request a walkthrough
       </a>
       <a href={smsHref("Hi! I'd like a quote for cleaning our office.")} className="btn-light max-sm:hidden">
         Text John
       </a>
-    </SceneHero>
+    </PageHero>
 
     <section className="band">
       <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:gap-16">
@@ -60,10 +58,10 @@ const OfficeCleaning = () => (
         <div className="mt-9 grid gap-x-6 gap-y-10 md:grid-cols-3">
           {NICHES.map((n) => (
             <Link key={n.path} to={n.path} className="group block">
-              <span className="block h-[210px] overflow-hidden rounded-[18px]" style={{ background: `linear-gradient(${SKY.night.join(",")})` }}>
-                <Street scene={{ buildings: [SERVICE_SCENES[n.scene].buildings[1]] }} night compact />
+              <span className="flex h-[230px] items-end rounded-[16px] bg-slate px-6 pt-6">
+                <Art name={n.art} className="h-full w-full" />
               </span>
-              <span className="mt-4 block text-[22px] font-semibold text-slate group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4">
+              <span className="mt-4 block heading text-[26px] text-slate group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
                 {n.nav}
               </span>
               <span className="mt-1 block text-[17px] leading-snug text-concrete">{n.lead}</span>
@@ -75,16 +73,16 @@ const OfficeCleaning = () => (
 
     <StepList kind="office" title="From first call to first clean" />
 
-    <section className="band pt-0 sm:pt-0">
+    <section className="band bg-sun">
       <div className="wrap">
         <h2 className="h2">Where we clean offices</h2>
         <div className="mt-9">
-          <AreaGrid />
+          <AreaList />
         </div>
       </div>
     </section>
 
-    <section className="band bg-fog">
+    <section className="band">
       <div className="wrap grid gap-8 lg:grid-cols-[0.6fr_1fr] lg:gap-16">
         <h2 className="h2">Work out what you need first</h2>
         <GuideList items={GUIDES.slice(0, 2)} />

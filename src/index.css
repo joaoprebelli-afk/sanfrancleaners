@@ -1,48 +1,52 @@
-@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource/caprasimo/latin-400.css";
+@import "@fontsource-variable/figtree/wght.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /*
-  SanFranCleaners tokens. The palette comes from the street drawing: night bay, morning fog, one orange bucket.
-  slate    #0E303D  night bay: ink and dark surfaces
-  fog      #E9F2F1  morning fog: page bands
-  signal   #FF6A13  the mop bucket: actions and the live price only
-  concrete #4C646D  secondary text
-  line     #D2DFDF  hairlines and list separators
-  lamp     #FFD58F  lit windows, on dark surfaces only
+  SanFranCleaners tokens. The look comes from an old soap box: loud flat color, fat lettering, foam.
+  slate    #0F4A38  scrub-pad green: ink and dark surfaces
+  sun      #FFD23F  the main field
+  soap     #FFC9D8  second field
+  fog      #FFF3C2  quiet bands and panels
+  signal   #D92C63  small marks: links, ticks, switches
+  concrete #3E5F54  secondary text
+  line     #CFDDD5  hairlines
+  lamp     #FFD23F  text on dark surfaces
 */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 197 63% 15%;
+    --foreground: 160 66% 17%;
     --card: 0 0% 100%;
-    --card-foreground: 197 63% 15%;
+    --card-foreground: 160 66% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 197 63% 15%;
-    --primary: 197 63% 15%;
+    --popover-foreground: 160 66% 17%;
+    --primary: 160 66% 17%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 173 26% 93%;
-    --secondary-foreground: 197 63% 15%;
-    --muted: 173 26% 93%;
-    --muted-foreground: 196 18% 36%;
-    --accent: 22 100% 54%;
-    --accent-foreground: 197 63% 15%;
-    --destructive: 2 72% 46%;
+    --secondary: 48 100% 88%;
+    --secondary-foreground: 160 66% 17%;
+    --muted: 48 100% 88%;
+    --muted-foreground: 160 21% 31%;
+    --accent: 46 100% 62%;
+    --accent-foreground: 160 66% 17%;
+    --destructive: 2 72% 42%;
     --destructive-foreground: 0 0% 100%;
-    --border: 180 17% 85%;
-    --input: 180 17% 85%;
-    --ring: 22 100% 54%;
-    --radius: 14px;
+    --border: 146 17% 84%;
+    --input: 146 17% 84%;
+    --ring: 341 69% 51%;
+    --radius: 12px;
 
-    --slate: 197 63% 15%;
-    --fog: 173 26% 93%;
-    --signal: 22 100% 54%;
-    --concrete: 196 18% 36%;
-    --line: 180 17% 85%;
-
-    --lamp: 37 100% 78%;
+    --slate: 160 66% 17%;
+    --sun: 46 100% 62%;
+    --soap: 343 100% 89%;
+    --fog: 48 100% 88%;
+    --signal: 341 69% 51%;
+    --concrete: 160 21% 31%;
+    --line: 146 17% 84%;
+    --lamp: 46 100% 62%;
 
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -67,10 +71,9 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Archivo Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Figtree Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 17px;
     line-height: 1.5;
-    font-feature-settings: "ss01";
   }
 
   /* iOS zooms into any field under 16px. Keep every field at 17px. */
@@ -88,26 +91,25 @@
 
 @layer components {
   .display {
-    font-stretch: 100%;
-    font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-family: "Caprasimo", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
   .heading {
-    font-stretch: 100%;
-    font-weight: 680;
-    letter-spacing: -0.026em;
-    line-height: 1.08;
+    font-family: "Caprasimo", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.006em;
+    line-height: 1.1;
     text-wrap: balance;
   }
 
   .price {
-    font-stretch: 100%;
-    font-weight: 720;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+    font-family: "Caprasimo", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
 
   .wrap {
@@ -132,19 +134,23 @@
   }
 
   .field {
-    @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[17px] text-slate placeholder:text-concrete/70 focus:border-signal focus:outline-none;
+    @apply block w-full rounded-[10px] border-2 border-slate/25 bg-white px-4 py-3 text-[17px] text-slate placeholder:text-concrete/70 focus:border-signal focus:outline-none;
   }
 
   .btn-signal {
-    @apply inline-flex min-h-[52px] items-center justify-center rounded-full bg-signal px-6 text-[17px] font-bold text-slate transition-transform active:scale-[0.98] disabled:opacity-60;
+    @apply inline-flex min-h-[54px] items-center justify-center rounded-[12px] bg-slate px-6 text-[17px] font-bold text-white transition-transform active:scale-[0.98] disabled:opacity-60;
+  }
+
+  .btn-sun {
+    @apply inline-flex min-h-[54px] items-center justify-center rounded-[12px] bg-sun px-6 text-[17px] font-bold text-slate transition-transform active:scale-[0.98] disabled:opacity-60;
   }
 
   .btn-ghost {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-[17px] font-semibold text-slate ring-1 ring-line transition-colors active:bg-fog;
+    @apply inline-flex min-h-[54px] items-center justify-center gap-2 rounded-[12px] px-6 text-[17px] font-bold text-slate ring-2 ring-inset ring-slate transition-colors active:bg-slate/10;
   }
 
   .btn-light {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 text-[17px] font-semibold text-white ring-1 ring-white/45 transition-colors active:bg-white/10;
+    @apply inline-flex min-h-[54px] items-center justify-center gap-2 rounded-[12px] px-6 text-[17px] font-bold text-white ring-2 ring-inset ring-white transition-colors active:bg-white/10;
   }
 
   .h2 {
@@ -189,22 +195,6 @@
 
   .article strong {
     @apply font-semibold text-slate;
-  }
-
-  .scene-fade {
-    animation: scene 0.45s ease-out;
-  }
-
-  @keyframes scene {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .scene-fade {
-      animation: none;
-    }
   }
 
   @media print {

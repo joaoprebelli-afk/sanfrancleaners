@@ -1,11 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import Street, { SKY } from "@/components/street/Street";
-import { AREA_SCENES } from "@/components/street/scenes";
-import { AREAS, type Area } from "@/content/areas";
+import { AREAS } from "@/content/areas";
 import { GUIDES, type GuideMeta } from "@/content/guides";
 import { OFFICE_PLAN } from "@/content/services";
-import { PRICING, estimateCleaning, type CleaningSize, type CleaningType } from "@/lib/estimate";
+import { estimateCleaning, type CleaningSize, type CleaningType } from "@/lib/estimate";
 
 /** What happens in one visit a week versus two. */
 export const PlanTable = () => (
@@ -42,7 +39,8 @@ export const PlanTable = () => (
 );
 
 const SIZES: [CleaningSize, string][] = [
-  ["studio", "Studio or 1 bedroom"],
+  ["studio", "Studio"],
+  ["one", "1 bedroom"],
   ["two", "2 bedrooms"],
   ["three", "3 bedrooms"],
 ];
@@ -85,38 +83,28 @@ export const PriceTable = ({ light }: { light?: boolean }) => (
   </table>
 );
 
-export const AreaTile = ({ a }: { a: Area }) => (
-  <Link to={`/areas/${a.slug}`} className="group block">
-    <span className="block h-[132px] overflow-hidden rounded-[14px] sm:h-[190px] sm:rounded-[18px]" style={{ background: `linear-gradient(${SKY.day.join(",")})` }}>
-      <Street scene={AREA_SCENES[a.slug]} night={false} compact />
-    </span>
-    <span className="mt-2.5 block text-[17px] font-semibold leading-snug text-slate sm:mt-3 sm:text-[19px] group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4">
-      {a.name}
-    </span>
-    <span className="mt-0.5 hidden text-[16px] leading-snug text-concrete sm:block">{a.short}</span>
-  </Link>
-);
-
-export const AreaGrid = ({ only }: { only?: string[] }) => (
-  <div className={`grid grid-cols-2 gap-x-3.5 gap-y-7 sm:gap-x-6 sm:gap-y-9 ${only ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-    {(only ? only.map((s) => AREAS.find((a) => a.slug === s)!) : AREAS).map((a, i) => (
-      <div key={a.slug} className={only && i === 2 ? "max-sm:hidden" : undefined}>
-        <AreaTile a={a} />
-      </div>
+/** Neighborhoods as a list you read, set large. */
+export const AreaList = ({ only }: { only?: string[] }) => (
+  <ul className="border-t-2 border-slate">
+    {(only ? only.map((s) => AREAS.find((a) => a.slug === s)!) : AREAS).map((a) => (
+      <li key={a.slug} className="border-b-2 border-slate">
+        <Link to={`/areas/${a.slug}`} className="group grid gap-x-10 py-4 text-slate lg:grid-cols-[1.35fr_1fr] lg:items-baseline lg:py-5">
+          <span className="heading text-[29px] decoration-[3px] underline-offset-[7px] group-hover:underline sm:text-[42px]">{a.name}</span>
+          <span className="mt-1 text-[16px] leading-snug sm:text-[18px]">{a.short}</span>
+        </Link>
+      </li>
     ))}
-  </div>
+  </ul>
 );
 
 export const GuideList = ({ items = GUIDES }: { items?: GuideMeta[] }) => (
-  <ul className="border-t border-line">
-    {items.map((g) => (
-      <li key={g.path} className="border-b border-line">
-        <Link to={g.path} className="group flex items-center justify-between gap-6 py-5">
-          <span>
-            <span className="block text-[20px] font-semibold leading-snug text-slate sm:text-[22px]">{g.name}</span>
-            <span className="mt-1 block text-[16px] text-concrete">{g.blurb}</span>
-          </span>
-          <ArrowRight className="h-6 w-6 flex-shrink-0 text-signal transition-transform group-hover:translate-x-1" />
+  <ul className={`grid gap-4 ${items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+    {items.map((g, i) => (
+      <li key={g.path}>
+        <Link to={g.path} className={`group flex h-full flex-col rounded-[16px] p-6 text-slate sm:p-7 ${["bg-sun", "bg-soap", "bg-soap", "bg-sun"][i % 4]}`}>
+          <span className="heading text-[25px] decoration-2 underline-offset-[5px] group-hover:underline sm:text-[29px]">{g.name}</span>
+          <span className="mt-2.5 text-[17px] leading-snug">{g.blurb}</span>
+          <span className="mt-auto pt-6 text-[15px] font-bold">{g.minutes} min read</span>
         </Link>
       </li>
     ))}
@@ -136,16 +124,19 @@ const STEPS = {
   ],
 };
 
+const ORDER = ["First", "Then", "After that"];
+const STEP_TONE = ["bg-sun text-slate", "bg-soap text-slate", "bg-slate text-white"];
+
 export const StepList = ({ kind, title }: { kind: keyof typeof STEPS; title: string }) => (
   <section className="band">
     <div className="wrap">
-      <h2 className="h2 max-w-[18ch]">{title}</h2>
-      <ol className="mt-9 grid gap-8 md:grid-cols-3 md:gap-10">
+      <h2 className="h2 max-w-[16ch]">{title}</h2>
+      <ol className="mt-8 grid overflow-hidden rounded-[18px] sm:mt-11 md:grid-cols-3">
         {STEPS[kind].map((s, i) => (
-          <li key={s.t} className="border-t-2 border-slate pt-4">
-            <span className="price block text-[34px] leading-none text-signal">{i + 1}</span>
-            <span className="mt-3 block text-[21px] font-semibold leading-snug text-slate">{s.t}</span>
-            <span className="mt-2 block text-[17px] leading-relaxed text-concrete">{s.d}</span>
+          <li key={s.t} className={`p-6 pb-8 sm:p-8 sm:pb-12 ${STEP_TONE[i]}`}>
+            <span className="block text-[16px] font-bold">{ORDER[i]}</span>
+            <span className="heading mt-2 block text-[27px] md:min-h-[3.3em] lg:text-[31px]">{s.t}</span>
+            <span className="mt-3 block text-[17px] leading-relaxed">{s.d}</span>
           </li>
         ))}
       </ol>

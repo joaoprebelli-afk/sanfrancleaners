@@ -22,14 +22,16 @@ describe("estimateJunk", () => {
 describe("estimateCleaning", () => {
   const base = { size: "two", type: "standard", frequency: "once", oven: false, fridge: false } as const;
   it("prices a standard two bedroom", () => {
-    expect(estimateCleaning(base)).toBe(170);
+    expect(estimateCleaning(base)).toBe(210);
+    expect(estimateCleaning({ ...base, size: "studio" })).toBe(150);
+    expect(estimateCleaning({ ...base, size: "one" })).toBe(170);
   });
   it("applies type, extras and recurring discount", () => {
-    expect(estimateCleaning({ ...base, type: "deep" })).toBe(255);
-    expect(estimateCleaning({ ...base, oven: true, fridge: true })).toBe(250);
-    expect(estimateCleaning({ ...base, frequency: "weekly" })).toBe(135);
-    expect(estimateCleaning({ ...base, frequency: "biweekly" })).toBe(155);
-    expect(estimateCleaning({ ...base, size: "three", type: "moveout" })).toBe(395);
+    expect(estimateCleaning({ ...base, type: "deep" })).toBe(295);
+    expect(estimateCleaning({ ...base, oven: true, fridge: true })).toBe(290);
+    expect(estimateCleaning({ ...base, frequency: "weekly" })).toBe(180);
+    expect(estimateCleaning({ ...base, frequency: "biweekly" })).toBe(190);
+    expect(estimateCleaning({ ...base, size: "three", type: "moveout" })).toBe(450);
   });
 });
 

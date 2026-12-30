@@ -8,10 +8,10 @@ type Props<T extends string> = {
   onDark?: boolean;
 };
 
-/** iOS segmented control. Wraps to two rows only if the labels can't fit. */
+/** Row of choices. The picked one is filled. */
 function Segmented<T extends string>({ label, options, value, onChange, onDark }: Props<T>) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex w-full gap-1 rounded-[12px] bg-slate/[0.07] p-1">
+    <div role="radiogroup" aria-label={label} className="flex w-full gap-2">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -21,8 +21,14 @@ function Segmented<T extends string>({ label, options, value, onChange, onDark }
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className={`min-h-[44px] flex-1 rounded-[9px] px-2 text-[15px] font-semibold leading-tight transition-colors ${
-              active ? "bg-white text-slate shadow-[0_1px_3px_rgba(14,48,61,0.2)]" : onDark ? "text-white" : "text-slate/75"
+            className={`min-h-[50px] flex-1 rounded-[10px] px-2 text-[16px] font-bold leading-tight ring-2 ring-inset transition-colors ${
+              onDark
+                ? active
+                  ? "bg-sun text-slate ring-sun"
+                  : "text-white ring-white/50"
+                : active
+                  ? "bg-slate text-white ring-slate"
+                  : "bg-white text-slate ring-slate/25"
             }`}
           >
             {o.label}

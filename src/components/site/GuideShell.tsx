@@ -1,6 +1,7 @@
 import Layout from "@/components/site/Layout";
 import Seo from "@/components/site/Seo";
-import { Crumbs } from "@/components/site/SceneHero";
+import { Crumbs } from "@/components/site/PageHero";
+import { Foam } from "@/components/art/Art";
 import { GuideList } from "@/components/site/Blocks";
 import { faqSchema, type QA } from "@/components/site/Faq";
 import { article, crumbs } from "@/components/site/schema";
@@ -27,12 +28,13 @@ const GuideShell = ({ path, answer, faq, action = "/quote", children }: Props) =
         ]}
       />
       <article>
-        <header className="bg-fog pb-10 pt-5 sm:pb-14 sm:pt-8" style={{ display: "block" }}>
+        <header className="bg-soap pt-4 sm:pt-7" style={{ display: "block" }}>
           <div className="wrap max-w-[860px]">
             <Crumbs items={[{ to: "/guides", label: "Guides" }]} here={`${g.minutes} min read`} />
-            <h1 className="display mt-4 text-[38px] text-slate sm:mt-6 sm:text-[58px]">{g.name}</h1>
+            <h1 className="display mt-4 text-[38px] text-slate sm:mt-6 sm:text-[66px]">{g.name}</h1>
             <div className="mt-5 text-[19px] leading-relaxed text-slate sm:text-[22px]">{answer}</div>
           </div>
+          <Foam className="mt-8 text-white sm:mt-11" />
         </header>
         <div className="wrap article max-w-[860px] pb-14 pt-2 sm:pb-20 sm:pt-4">{children}</div>
       </article>
