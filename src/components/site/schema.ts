@@ -1,12 +1,12 @@
 import { PRICING } from "@/lib/estimate";
-import { SITE } from "@/lib/site";
+import { EAST_BAY_CITIES, PENINSULA_CITIES, SITE } from "@/lib/site";
 
 export const cleaningBusiness = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": `${SITE.url}/#business`,
   name: SITE.name,
-  description: "Office and house cleaning in San Francisco and nearby cities. Offices once or twice a week, homes weekly, every two weeks or one time.",
+  description: "House and apartment cleaning in San Francisco, the Peninsula and the East Bay: weekly, every two weeks or one time, plus deep and move-out cleans.",
   url: SITE.url,
   telephone: SITE.phone,
   email: SITE.email,
@@ -14,16 +14,15 @@ export const cleaningBusiness = {
   logo: `${SITE.url}/icon-512.png`,
   priceRange: `From $${PRICING.cleaning.base.studio}`,
   address: { "@type": "PostalAddress", addressLocality: "San Francisco", addressRegion: "CA", addressCountry: "US" },
-  areaServed: ["San Francisco", "Daly City", "South San Francisco"].map((name) => ({ "@type": "City", name })),
+  areaServed: ["San Francisco", ...PENINSULA_CITIES, ...EAST_BAY_CITIES].map((name) => ({ "@type": "City", name })),
   makesOffer: [
-    ["Office cleaning", "/office-cleaning"],
     ["House cleaning", "/house-cleaning"],
     ["Deep cleaning", "/deep-cleaning"],
     ["Move-out cleaning", "/move-out-cleaning"],
   ].map(([name, path]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, url: `${SITE.url}${path}` } })),
 };
 
-export const service = (name: string, description: string, path: string, areas = ["San Francisco", "Daly City", "South San Francisco"], price?: number) => ({
+export const service = (name: string, description: string, path: string, areas = ["San Francisco", "San Francisco Peninsula", "East Bay"], price?: number) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name,

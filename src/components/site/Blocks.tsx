@@ -1,42 +1,7 @@
 import { Link } from "react-router-dom";
 import { AREAS } from "@/content/areas";
 import { GUIDES, type GuideMeta } from "@/content/guides";
-import { OFFICE_PLAN } from "@/content/services";
 import { estimateCleaning, type CleaningSize, type CleaningType } from "@/lib/estimate";
-
-/** What happens in one visit a week versus two. */
-export const PlanTable = () => (
-  <table className="w-full border-collapse text-left">
-    <caption className="sr-only">Typical office cleaning plan, once a week and twice a week</caption>
-    <thead>
-      <tr className="border-b-2 border-slate align-bottom text-[14px] font-semibold text-slate sm:text-[17px]">
-        <th scope="col" className="py-3 pr-3 font-semibold">
-          Task
-        </th>
-        <th scope="col" className="w-[24%] py-3 pr-2 font-semibold sm:w-[22%]">
-          Once a week
-        </th>
-        <th scope="col" className="w-[24%] py-3 font-semibold sm:w-[22%]">
-          Twice a week
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      {OFFICE_PLAN.map((r) => {
-        const cell = (v: string) => (v === "Every visit" ? "text-slate" : "text-concrete");
-        return (
-          <tr key={r.task} className="border-b border-line align-top text-[15px] leading-snug sm:text-[17px]">
-            <th scope="row" className="py-3.5 pr-4 font-medium text-slate">
-              {r.task}
-            </th>
-            <td className={`py-3.5 pr-2 ${cell(r.once)}`}>{r.once}</td>
-            <td className={`py-3.5 ${cell(r.twice)}`}>{r.twice}</td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
-);
 
 const SIZES: [CleaningSize, string][] = [
   ["studio", "Studio"],
@@ -111,28 +76,21 @@ export const GuideList = ({ items = GUIDES }: { items?: GuideMeta[] }) => (
   </ul>
 );
 
-const STEPS = {
-  office: [
-    { t: "John walks through the space", d: "About 10 minutes. He looks at the floors, bathrooms and kitchen, and asks what bothers you today." },
-    { t: "You get a flat price per visit", d: "By text or email, with the task list and the days. If it isn't right, we change it before you decide." },
-    { t: "We clean while you're closed", d: "Entry and alarm steps are written down before the first visit. If something was missed, you tell John directly." },
-  ],
-  house: [
+const STEPS = [
     { t: "See your estimate", d: "Pick the size, the kind of clean and how often. The number is on the screen, no call needed." },
     { t: "Get the final price", d: `Send the request, with photos if you have them. We answer by text or email with the exact price and a time.` },
     { t: "Come home to a clean place", d: "Pay with a secure card link. If you want us back every week or two, the discount is already in the price." },
-  ],
-};
+];
 
 const ORDER = ["First", "Then", "After that"];
 const STEP_TONE = ["bg-sun text-slate", "bg-soap text-slate", "bg-slate text-white"];
 
-export const StepList = ({ kind, title }: { kind: keyof typeof STEPS; title: string }) => (
+export const StepList = ({ title }: { title: string }) => (
   <section className="band">
     <div className="wrap">
       <h2 className="h2 max-w-[16ch]">{title}</h2>
       <ol className="mt-8 grid overflow-hidden rounded-[18px] sm:mt-11 md:grid-cols-3">
-        {STEPS[kind].map((s, i) => (
+        {STEPS.map((s, i) => (
           <li key={s.t} className={`p-6 pb-8 sm:p-8 sm:pb-12 ${STEP_TONE[i]}`}>
             <span className="block text-[16px] font-bold">{ORDER[i]}</span>
             <span className="heading mt-2 block text-[27px] md:min-h-[3.3em] lg:text-[31px]">{s.t}</span>

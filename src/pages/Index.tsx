@@ -4,14 +4,15 @@ import Seo from "@/components/site/Seo";
 import Faq, { faqSchema } from "@/components/site/Faq";
 import QuoteForm from "@/components/site/QuoteForm";
 import { AreaList, GuideList } from "@/components/site/Blocks";
-import { PriceBoard, WeekBoard } from "@/components/site/HomeTools";
+import { CleanBoard, PriceBoard } from "@/components/site/HomeTools";
 import { cleaningBusiness } from "@/components/site/schema";
 import { Art, Foam } from "@/components/art/Art";
 import { HOME_PAGE_FAQ } from "@/content/services";
-import { PRICING } from "@/lib/estimate";
+import { PRICING, estimateCleaning } from "@/lib/estimate";
 import { SITE, smsHref } from "@/lib/site";
 
 const FROM = PRICING.cleaning.base.studio;
+const MOVEOUT = estimateCleaning({ size: "studio", type: "moveout", frequency: "once", oven: false, fridge: false });
 
 const Door = ({ to, name, note, className }: { to: string; name: string; note: string; className: string }) => {
   const inner = (
@@ -35,8 +36,8 @@ const Door = ({ to, name, note, className }: { to: string; name: string; note: s
 const Index = () => (
   <Layout action="#home" actionLabel="See my price">
     <Seo
-      title="Office & House Cleaning in San Francisco | SanFranCleaners"
-      description={`Office cleaning once or twice a week and house cleaning from $${FROM} in San Francisco, Daly City and South San Francisco. Flat office price after a 10-minute walkthrough, house prices online.`}
+      title="House Cleaning in San Francisco & the Bay Area | SanFranCleaners"
+      description={`House and apartment cleaning from $${FROM} in San Francisco, the Peninsula and the East Bay. Standard, deep and move-out cleans, weekly, every two weeks or one time. See your price online.`}
       path="/"
       schema={[cleaningBusiness, faqSchema(HOME_PAGE_FAQ)]}
     />
@@ -44,10 +45,10 @@ const Index = () => (
     <section className="overflow-x-clip bg-sun text-slate">
       <div className="wrap grid pt-5 sm:pt-12 lg:grid-cols-[1fr_1.12fr] lg:items-end lg:gap-6">
         <div className="lg:pb-20">
-          <h1 className="display text-[47px] min-[400px]:text-[52px] sm:text-[80px]">Office and house cleaning in San&nbsp;Francisco</h1>
+          <h1 className="display text-[47px] min-[400px]:text-[52px] sm:text-[80px]">House cleaning in San&nbsp;Francisco and the Bay&nbsp;Area</h1>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4">
             <Door to="#home" name="My home" note={`From $${FROM}, priced right here`} className="bg-white" />
-            <Door to="#office" name="My office" note="Once or twice a week, after hours" className="bg-slate text-white" />
+            <Door to="/move-out-cleaning" name="Moving out" note={`Empty place, from $${MOVEOUT}`} className="bg-slate text-white" />
           </div>
         </div>
         <Art name="home" label="A box of SanFranCleaners soap, a spray bottle, a sponge and a bucket full of foam" className="mt-7 w-full lg:mt-0 lg:w-[112%]" />
@@ -72,9 +73,9 @@ const Index = () => (
       </div>
     </section>
 
-    <section id="office" className="bg-slate pt-16 text-white sm:pt-24">
+    <section id="covers" className="bg-slate pt-16 text-white sm:pt-24">
       <div className="wrap">
-        <WeekBoard />
+        <CleanBoard />
       </div>
       <Foam className="mt-14 text-soap sm:mt-20" />
     </section>
@@ -86,7 +87,7 @@ const Index = () => (
           {SITE.phoneDisplay}
         </a>
         <p className="mt-6 max-w-[48ch] text-[18px] leading-relaxed sm:text-[20px]">
-          He does the walkthroughs and sends the prices himself. Experienced cleaners do the visits.
+          He answers the texts and sends the prices himself. Experienced cleaners do the visits.
         </p>
       </div>
     </section>

@@ -5,17 +5,14 @@ import { GUIDES } from "@/content/guides";
 import { SITE, smsHref, telHref } from "@/lib/site";
 
 const NAV = [
-  { to: "/office-cleaning", label: "Office cleaning" },
   { to: "/house-cleaning", label: "House cleaning" },
+  { to: "/deep-cleaning", label: "Deep" },
+  { to: "/move-out-cleaning", label: "Move-out" },
   { to: "/areas", label: "Areas" },
   { to: "/guides", label: "Guides" },
 ];
 
 const SERVICES = [
-  { to: "/office-cleaning", label: "Office cleaning" },
-  { to: "/dental-office-cleaning", label: "Dental offices" },
-  { to: "/fitness-studio-cleaning", label: "Yoga and fitness studios" },
-  { to: "/salon-spa-cleaning", label: "Salons and spas" },
   { to: "/house-cleaning", label: "House cleaning" },
   { to: "/deep-cleaning", label: "Deep cleaning" },
   { to: "/move-out-cleaning", label: "Move-out cleaning" },
@@ -57,7 +54,7 @@ const Header = () => {
       {open && (
         <nav id="mobile-nav" aria-label="Main" className="wrap max-h-[calc(100dvh-62px)] overflow-y-auto pb-7 lg:hidden">
           <ul>
-            {[...SERVICES, ...NAV.slice(2)].map((n) => (
+            {[...SERVICES, ...NAV.slice(3)].map((n) => (
               <li key={n.to}>
                 <Link to={n.to} onClick={() => setOpen(false)} className="heading flex min-h-[50px] items-center text-[25px] text-slate">
                   {n.label}
@@ -98,7 +95,7 @@ const Footer = () => (
   <footer className="overflow-hidden bg-sun pt-14 text-slate">
     <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
       <div>
-        <p className="max-w-[22ch] text-[19px] font-semibold leading-snug">Office and house cleaning in San Francisco and nearby. Run by John.</p>
+        <p className="max-w-[22ch] text-[19px] font-semibold leading-snug">House and apartment cleaning in San Francisco, the Peninsula and the East Bay. Run by John.</p>
         <ul className="mt-4 text-[17px]">
           <li>
             <a href={smsHref()} className="inline-block py-1.5 font-bold">

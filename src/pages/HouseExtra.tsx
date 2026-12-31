@@ -95,7 +95,7 @@ const HouseExtra = ({ page }: { page: keyof typeof PAGES }) => {
         description={d.description}
         path={d.path}
         schema={[
-          service(d.nav, d.description, d.path, ["San Francisco", "San Francisco Bay Area"], from(d.type)),
+          service(d.nav, d.description, d.path, ["San Francisco", "San Francisco Peninsula", "East Bay"], from(d.type)),
           faqSchema(d.faq),
           crumbs([
             ["House cleaning", "/house-cleaning"],

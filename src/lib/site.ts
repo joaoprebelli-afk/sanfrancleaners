@@ -34,6 +34,22 @@ export const SF_NEIGHBORHOODS = [
   "Twin Peaks",
 ];
 
+export const EAST_BAY_CITIES = [
+  "Oakland",
+  "Berkeley",
+  "Alameda",
+  "Emeryville",
+  "Albany",
+  "El Cerrito",
+  "Richmond",
+  "San Leandro",
+  "Castro Valley",
+  "Hayward",
+  "Orinda",
+  "Lafayette",
+  "Walnut Creek",
+];
+
 export const PENINSULA_CITIES = [
   "Daly City",
   "Brisbane",

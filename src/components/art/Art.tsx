@@ -60,10 +60,10 @@ const SoapBox = () => (
         Cleaners
       </text>
       <text x="80" y="242" fontSize="22" fill={C.ink}>
-        Offices
+        Homes and
       </text>
       <text x="80" y="268" fontSize="22" fill={C.ink}>
-        and homes
+        apartments
       </text>
     </g>
   </g>

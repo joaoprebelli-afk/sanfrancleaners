@@ -11,7 +11,7 @@ import { PRICING } from "@/lib/estimate";
 import { smsHref } from "@/lib/site";
 
 const C = PRICING.cleaning;
-const DESC = `House cleaning in San Francisco and the Bay Area from $${C.base.studio}. Standard, deep and move-out cleans with bathrooms included. Weekly visits save ${C.frequency.weekly * 100}%. See your price online.`;
+const DESC = `House cleaning in San Francisco, the Peninsula and the East Bay from $${C.base.studio}. Standard, deep and move-out cleans with bathrooms included. Weekly visits save ${C.frequency.weekly * 100}%. See your price online.`;
 
 const ROOMS = [
   { t: "Kitchen", d: "Counters, sink, stovetop, outside of appliances and cabinets, microwave inside and out, floor." },
@@ -28,7 +28,7 @@ const HouseCleaning = () => (
       path="/house-cleaning"
       schema={[
         cleaningBusiness,
-        service("House cleaning", DESC, "/house-cleaning", ["San Francisco", "San Francisco Bay Area"], C.base.studio),
+        service("House cleaning", DESC, "/house-cleaning", ["San Francisco", "San Francisco Peninsula", "East Bay"], C.base.studio),
         faqSchema(HOUSE_FAQ),
         crumbs([["House cleaning", "/house-cleaning"]]),
       ]}
@@ -76,12 +76,12 @@ const HouseCleaning = () => (
       </div>
     </section>
 
-    <StepList kind="house" title="From price to clean" />
+    <StepList title="From price to clean" />
 
     <section className="band bg-sun">
       <div className="wrap">
         <h2 className="h2">Find your neighborhood</h2>
-        <p className="mt-4 max-w-[62ch] text-[18px] leading-relaxed text-slate">House cleaning covers the whole Bay Area. Here is what we look for in each neighborhood.</p>
+        <p className="mt-4 max-w-[62ch] text-[18px] leading-relaxed text-slate">We clean in San Francisco, the Peninsula and the East Bay. Here is what we look for in each neighborhood.</p>
         <div className="mt-9">
           <AreaList />
         </div>

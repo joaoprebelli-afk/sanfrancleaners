@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import Segmented from "./Segmented";
 import { Burst } from "@/components/art/Art";
-import { NICHES, OFFICE_PLAN } from "@/content/services";
 import { estimateCleaning, type CleaningFrequency, type CleaningSize, type CleaningType } from "@/lib/estimate";
 
 /** Pick a home, get the number. The full calculator opens with the same choices. */
@@ -69,69 +68,72 @@ export const PriceBoard = () => {
   );
 };
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-const NIGHTS = { once: ["Thu"], twice: ["Tue", "Thu"] };
+const STANDARD = [
+  "Kitchen counters, sink, stovetop and the outside of appliances",
+  "Toilet, shower or tub, sink and mirror in the bathroom",
+  "Surfaces dusted in bedrooms and living areas",
+  "Floors vacuumed and mopped, rugs vacuumed",
+  "Handrails, switches and door handles wiped",
+];
 
-/** The office week: which nights we come and what gets done. */
-export const WeekBoard = () => {
-  const [often, setOften] = useState<"once" | "twice">("twice");
-  const nights = NIGHTS[often];
+const KINDS = {
+  standard: { label: "Standard", when: "For a home that gets cleaned regularly.", items: STANDARD, plus: [] as string[] },
+  deep: {
+    label: "Deep",
+    when: "For the first visit, or when it's been a few months.",
+    items: STANDARD,
+    plus: ["Baseboards and door frames", "Window sills and tracks", "Grease on the hood, backsplash and cabinet fronts", "Soap film and grout lines in the shower"],
+  },
+  moveout: {
+    label: "Move-out",
+    when: "For an empty place, before you hand back the keys.",
+    items: STANDARD,
+    plus: ["Inside cabinets, drawers and closets", "Baseboards, doors and frames", "Window sills, tracks and inside glass", "The floor where the furniture was"],
+  },
+};
+
+/** What each kind of clean covers. Deep and move-out show what they add. */
+export const CleanBoard = () => {
+  const [kind, setKind] = useState<keyof typeof KINDS>("deep");
+  const k = KINDS[kind];
+  const row = "flex gap-3 border-b border-white/20 py-3 text-[17px] leading-snug sm:text-[18px]";
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
+    <div className="grid gap-9 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
       <div>
-        <h2 className="display text-[42px] text-lamp sm:text-[60px]">An office week, after you close</h2>
+        <h2 className="display text-[42px] text-lamp sm:text-[60px]">What gets cleaned</h2>
         <p className="mt-4 max-w-[44ch] text-[18px] leading-relaxed sm:text-[20px]">
-          This is an example. John walks through your space, sets the nights and the list with you, and sends one flat price per visit.
+          Pick a kind of clean and read the list. If something matters more to you than the rest, tell us and we start there.
         </p>
         <Link to="/quote" className="btn-sun mt-7">
-          Get an office quote
+          Ask for a quote
         </Link>
-        <p className="mt-9 text-[17px] font-bold">Made for places like</p>
-        <ul className="mt-1">
-          {NICHES.map((n) => (
-            <li key={n.path}>
-              <Link to={n.path} className="heading inline-block py-1.5 text-[23px] text-white underline decoration-lamp decoration-2 underline-offset-[6px]">
-                {n.nav}
-              </Link>
+      </div>
+      <div>
+        <Segmented<keyof typeof KINDS>
+          onDark
+          label="Kind of clean"
+          value={kind}
+          onChange={setKind}
+          options={(Object.keys(KINDS) as (keyof typeof KINDS)[]).map((v) => ({ value: v, label: KINDS[v].label }))}
+        />
+        <p className="heading mt-6 text-[23px] sm:text-[27px]" aria-live="polite">
+          {k.when}
+        </p>
+        <ul className="mt-3">
+          {k.plus.map((x) => (
+            <li key={x} className={`${row} font-bold text-lamp`}>
+              <Check aria-hidden className="mt-0.5 h-5 w-5 flex-shrink-0" strokeWidth={3.5} />
+              {x}
+            </li>
+          ))}
+          {k.items.map((x) => (
+            <li key={x} className={row}>
+              <Check aria-hidden className="mt-0.5 h-5 w-5 flex-shrink-0 text-lamp" strokeWidth={3} />
+              {x}
             </li>
           ))}
         </ul>
-      </div>
-      <div>
-        <Segmented<"once" | "twice">
-          onDark
-          label="Visits per week"
-          value={often}
-          onChange={setOften}
-          options={[
-            { value: "once", label: "Once a week" },
-            { value: "twice", label: "Twice a week" },
-          ]}
-        />
-        <ol className="mt-3 grid grid-cols-7 gap-1.5 sm:gap-2.5" aria-label={`Example: we clean on ${nights.join(" and ")} night`}>
-          {DAYS.map((d) => {
-            const on = nights.includes(d);
-            return (
-              <li key={d} className={`flex h-[92px] flex-col items-center justify-between rounded-[10px] py-3 text-[14px] font-bold sm:h-[116px] sm:text-[16px] ${on ? "bg-sun text-slate" : "bg-white/10 text-white/80"}`}>
-                {d}
-                {on ? <Check aria-hidden className="h-7 w-7 sm:h-9 sm:w-9" strokeWidth={3.5} /> : <span aria-hidden className="mb-1.5 h-1.5 w-1.5 rounded-full bg-white/40" />}
-              </li>
-            );
-          })}
-        </ol>
-        <ul className="mt-6">
-          {OFFICE_PLAN.map((r) => {
-            const v = r[often];
-            return (
-              <li key={r.task} className="flex gap-3 border-b border-white/20 py-3 text-[17px] leading-snug">
-                <Check aria-hidden className={`mt-0.5 h-5 w-5 flex-shrink-0 ${v === "Every visit" ? "text-lamp" : "text-white/40"}`} strokeWidth={3} />
-                <span className="flex-1">{r.task}</span>
-                {v !== "Every visit" && <span className="w-[92px] flex-shrink-0 text-right text-[15px] font-bold text-lamp">{v}</span>}
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-4 text-[15px] text-white/85">No note on the right means it's done on every visit.</p>
+        {k.plus.length > 0 && <p className="mt-4 text-[15px] text-white/85">In yellow: what this one adds to a standard clean.</p>}
       </div>
     </div>
   );

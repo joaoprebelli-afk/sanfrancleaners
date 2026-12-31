@@ -7,8 +7,8 @@ import { crumbs } from "@/components/site/schema";
 const Guides = () => (
   <Layout action="/quote">
     <Seo
-      title="Cleaning Guides for San Francisco Offices and Homes | SanFranCleaners"
-      description="Short guides that answer the questions people ask before hiring a cleaner: how often, what it costs, what's on the list and what happens with a deposit."
+      title="Cleaning Guides for San Francisco Homes | SanFranCleaners"
+      description="Short guides that answer the questions people ask before hiring a cleaner: what it costs, what moves the price and what happens with your deposit when you move out."
       path="/guides"
       schema={[crumbs([["Guides", "/guides"]])]}
     />

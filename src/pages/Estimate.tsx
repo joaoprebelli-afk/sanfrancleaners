@@ -13,7 +13,7 @@ const Estimate = () => (
       noindex
     />
     <Estimator title="Your estimate in 30 seconds" initialMode="cleaning" />
-    <StepList kind="house" title="How booking works" />
+    <StepList title="How booking works" />
   </Layout>
 );
 

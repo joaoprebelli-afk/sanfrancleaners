@@ -5,19 +5,19 @@ import { Foam } from "@/components/art/Art";
 import type { LeadInput } from "@/lib/submitLead";
 import { SITE, smsHref, telHref } from "@/lib/site";
 
-const KINDS = ["Office", "Dental or medical", "Fitness studio", "Salon or spa", "Shop", "Something else"] as const;
-export type SpaceKind = (typeof KINDS)[number];
-type Often = "1x a week" | "2x a week" | "Not sure";
+const KINDS = ["Standard", "Deep", "Move-out", "Not sure"] as const;
+type Kind = (typeof KINDS)[number];
+type Often = "One time" | "Every 2 weeks" | "Weekly";
 
 // The lead module brings in the Supabase client. Load it only when someone starts typing.
 const loadLead = () => import("@/lib/submitLead");
 
-type Props = { kind?: SpaceKind; area?: string; title?: string; intro?: string };
+type Props = { area?: string };
 
-/** Office quote request. Asks only for what John needs to set up the walkthrough. */
-const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office quote", intro }: Props) => {
-  const [kind, setKind] = useState<SpaceKind>(initial);
-  const [often, setOften] = useState<Often>("Not sure");
+/** Quote request for homes the calculator doesn't cover. Asks only for what John needs to send a price. */
+const QuoteForm = ({ area = "" }: Props) => {
+  const [kind, setKind] = useState<Kind>("Not sure");
+  const [often, setOften] = useState<Often>("One time");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [phone, setPhone] = useState("");
   const card = useRef<HTMLDivElement>(null);
@@ -39,12 +39,12 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
       email: get("email"),
       timeline: "flexible",
       source: "contact",
-      service: `Office cleaning: ${kind}`,
+      service: `House cleaning quote: ${kind}`,
       message: [
-        `Space: ${kind}`,
+        `Clean: ${kind}`,
         `How often: ${often}`,
-        get("size") && `Size: ${get("size")}`,
-        get("business") && `Business: ${get("business")}`,
+        get("bedrooms") && `Bedrooms: ${get("bedrooms")}`,
+        get("bathrooms") && `Bathrooms: ${get("bathrooms")}`,
         `Where: ${get("where")}`,
         get("note") && `Note: ${get("note")}`,
       ]
@@ -62,12 +62,12 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
     <section id="quote" className="bg-slate pt-16 text-white sm:pt-24">
       <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
         <div>
-          <h2 className="heading text-[42px] text-lamp sm:text-[60px]">{title}</h2>
+          <h2 className="heading text-[42px] text-lamp sm:text-[60px]">Bigger home, or something special?</h2>
           <p className="mt-4 max-w-[42ch] text-[18px] leading-relaxed text-white/80">
-            {intro ?? "Tell us about the space. John writes back to set up a 10-minute walkthrough, then sends a flat price per visit."}
+            Tell us about the place. John writes back by text or email with a price, and nothing is booked until you say yes.
           </p>
           <p className="mt-8 text-[16px] text-white/70">Rather just text?</p>
-          <a href={smsHref("Hi! I'd like a quote for cleaning our office.")} className="heading mt-1 inline-block py-1 text-[32px] text-white sm:text-[40px]">
+          <a href={smsHref("Hi! I'd like a quote for cleaning my home.")} className="heading mt-1 inline-block py-1 text-[32px] text-white sm:text-[40px]">
             {SITE.phoneDisplay}
           </a>
           <p className="mt-2 text-[16px] text-white/75">
@@ -89,13 +89,13 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
               </span>
               <p className="heading mt-5 text-[26px]">Request sent</p>
               <p className="mt-2 text-[17px] leading-relaxed text-concrete">
-                John will write to you{phone && ` at ${phone}`} to set up the walkthrough. Nothing is booked until you say yes to a price.
+                John will write to you{phone && ` at ${phone}`} with a price. Nothing is booked until you say yes.
               </p>
             </div>
           ) : (
             <form onSubmit={submit} onFocus={() => void loadLead()} className="space-y-6">
               <fieldset>
-                <legend className="mb-2.5 text-[16px] font-semibold">What kind of space is it?</legend>
+                <legend className="mb-2.5 text-[16px] font-semibold">What kind of clean?</legend>
                 <div className="flex flex-wrap gap-2">
                   {KINDS.map((k) => (
                     <label key={k} className="cursor-pointer">
@@ -109,15 +109,15 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
               </fieldset>
 
               <div>
-                <p className="mb-2.5 text-[16px] font-semibold">How many times a week?</p>
+                <p className="mb-2.5 text-[16px] font-semibold">How often?</p>
                 <Segmented
-                  label="How many times a week?"
+                  label="How often?"
                   value={often}
                   onChange={setOften}
                   options={[
-                    { value: "1x a week", label: "Once" },
-                    { value: "2x a week", label: "Twice" },
-                    { value: "Not sure", label: "Not sure" },
+                    { value: "One time", label: "One time" },
+                    { value: "Every 2 weeks", label: "Every 2 weeks" },
+                    { value: "Weekly", label: "Weekly" },
                   ]}
                 />
               </div>
@@ -127,16 +127,30 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
                   <span className="mb-1.5 block text-[15px] font-semibold">Neighborhood or address</span>
                   <input required name="where" defaultValue={area} autoComplete="street-address" className="field" />
                 </label>
+                <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="mb-1.5 block text-[15px] font-semibold">Approximate size</span>
-                  <select name="size" defaultValue="" className="field h-[53px] appearance-none">
-                    <option value="">Not sure</option>
-                    <option>Under 1,000 sq ft</option>
-                    <option>1,000 to 3,000 sq ft</option>
-                    <option>3,000 to 6,000 sq ft</option>
-                    <option>Over 6,000 sq ft</option>
+                  <span className="mb-1.5 block text-[15px] font-semibold">Bedrooms</span>
+                  <select name="bedrooms" defaultValue="" className="field h-[53px] appearance-none">
+                    <option value="">Choose</option>
+                    <option>Studio</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5 or more</option>
                   </select>
                 </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-[15px] font-semibold">Bathrooms</span>
+                  <select name="bathrooms" defaultValue="" className="field h-[53px] appearance-none">
+                    <option value="">Choose</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4 or more</option>
+                  </select>
+                </label>
+                </div>
                 <label className="block">
                   <span className="mb-1.5 block text-[15px] font-semibold">Your name</span>
                   <input required name="name" autoComplete="name" className="field" />
@@ -145,13 +159,7 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
                   <span className="mb-1.5 block text-[15px] font-semibold">Phone</span>
                   <input required name="phone" type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9()+\-.\s]{7,}" className="field" />
                 </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-[15px] font-semibold">
-                    Business name <span className="font-normal text-concrete">(optional)</span>
-                  </span>
-                  <input name="business" autoComplete="organization" className="field" />
-                </label>
-                <label className="block">
+                <label className="block sm:col-span-2">
                   <span className="mb-1.5 block text-[15px] font-semibold">
                     Email <span className="font-normal text-concrete">(optional)</span>
                   </span>
@@ -162,7 +170,7 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
                 <span className="mb-1.5 block text-[15px] font-semibold">
                   Anything else? <span className="font-normal text-concrete">(optional)</span>
                 </span>
-                <textarea name="note" rows={2} placeholder="Opening hours, number of bathrooms, what's bothering you now" className="field resize-none" />
+                <textarea name="note" rows={2} placeholder="Pets, stairs, what's bothering you most" className="field resize-none" />
               </label>
               <input name="company_site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
@@ -172,7 +180,7 @@ const QuoteForm = ({ kind: initial = "Office", area = "", title = "Get an office
                 </p>
               )}
               <button type="submit" disabled={state === "sending"} className="btn-signal w-full">
-                {state === "sending" ? "Sending…" : "Request a walkthrough"}
+                {state === "sending" ? "Sending…" : "Send my request"}
               </button>
               <p className="text-center text-[14px] text-concrete">No payment and no commitment. We only use your details to answer you.</p>
             </form>
